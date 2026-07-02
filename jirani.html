@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jirani Skills - Find Local Casual Workers</title>
+    <style>
+         :root {
+            --black: #0d1117;
+            /* Premium Deep Black */
+            --navy-blue: #0f1d36;
+            /* Deep Navy Blue */
+            --navy-light: #1e293b;
+            /* Slate / Lighter Navy */
+            --gold: #d4af37;
+            /* Elegant Metallic Gold */
+            --gold-hover: #b8932c;
+            /* Rich Darker Gold */
+            --text-dark: #1f2937;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            /* Cool Off-white */
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        /* Navigation */
+        
+        nav {
+            background-color: var(--black);
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo span {
+            color: var(--white);
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #94a3b8;
+            margin-left: 1.5rem;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .nav-links a.active-btn {
+            background-color: var(--gold);
+            color: var(--black);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        
+        .nav-links a.active-btn:hover {
+            background-color: var(--gold-hover);
+            color: var(--white);
+        }
+        /* Hero Section */
+        
+        .hero {
+            background: linear-gradient(135deg, var(--black) 0%, var(--navy-blue) 100%);
+            color: var(--white);
+            padding: 5rem 2rem 6rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            color: var(--white);
+        }
+        
+        .hero h1 span {
+            color: var(--gold);
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: #cbd5e1;
+        }
+        /* Search Form Panel */
+        
+        .search-container {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(15, 29, 54, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            max-width: 1000px;
+            margin: -3.5rem auto 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--navy-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s;
+            background-color: #f8fafc;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+        }
+        
+        .search-btn {
+            background-color: var(--gold);
+            color: var(--black);
+            font-weight: 700;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            height: 46px;
+            margin-top: auto;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .search-btn:hover {
+            background-color: var(--gold-hover);
+            color: var(--white);
+        }
+        /* Main Content Section */
+        
+        main {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.75rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            color: var(--navy-blue);
+            font-weight: 800;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--gold);
+            border-radius: 2px;
+        }
+        /* Popular Services Grid */
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 12px 20px -3px rgba(15, 29, 54, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 0.5rem;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            line-height: 1.3;
+        }
+        
+        .service-card h3 {
+            color: var(--navy-blue);
+            font-weight: 700;
+        }
+        /* Workers Results Grid */
+        
+        .workers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .worker-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.2s;
+        }
+        
+        .worker-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 8px 16px -4px rgba(15, 29, 54, 0.15);
+        }
+        
+        .worker-header {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .worker-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--navy-blue);
+            color: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border: 2px solid var(--gold);
+            overflow: hidden;
+        }
+        
+        .worker-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .worker-info h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.25rem;
+            color: var(--navy-blue);
+        }
+        
+        .badge {
+            background: rgba(15, 29, 54, 0.05);
+            color: var(--navy-blue);
+            border: 1px solid rgba(15, 29, 54, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+        
+        .worker-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .worker-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        .rating {
+            color: #b8932c;
+            font-weight: 700;
+        }
+        
+        .bio {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .worker-footer {
+            padding: 1.25rem 1.5rem;
+            background: #f8fafc;
+            border-top: 1px solid #f1f5f9;
+        }
+        
+        .view-btn {
+            width: 100%;
+            background: var(--navy-blue);
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            padding: 0.65rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .view-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+        /* Modal Overlay styling */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 17, 23, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 1rem;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 100%;
+            border: 2px solid var(--gold);
+            position: relative;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            transition: color 0.2s;
+        }
+        
+        .close-modal:hover {
+            color: var(--gold);
+        }
+        
+        .contact-action-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--gold);
+            color: var(--black);
+            padding: 0.75rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            text-transform: uppercase;
+            transition: background 0.2s, color 0.2s;
+        }
+        
+        .contact-action-btn:hover {
+            background: var(--navy-blue);
+            color: var(--gold);
+            box-shadow: 0 4px 12px rgba(15, 29, 54, 0.2);
+        }
+        
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+            background: var(--white);
+            border-radius: 8px;
+            border: 1px dashed #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Jirani <span>Skills</span></a>
+            <div class="nav-links">
+                <a href="#services">Categories</a>
+                <a href="#workers-section">Find Workers</a>
+                <a href="#" class="active-btn" onclick="alert('Login / Registration simulation feature.')">Log In</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Framework Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Find Trusted Casual Workers <span>Around You</span></h1>
+            <p>Connect instantly with rated local plumbers, electricians, cleaners, and more. Enter your location details below to explore nearby talent.</p>
+        </div>
+    </header>
+
+    <!-- Location Filter Panel -->
+    <section class="search-container">
+        <form id="searchForm" onsubmit="filterWorkers(event)">
+            <div class="search-grid">
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <select id="country" required onchange="handleCountryChange()">
+                        <option value="">Select Country</option>
+                        <option value="Kenya">Kenya</option>
+                        <option value="Uganda">Uganda</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="county">County / Region</label>
+                    <select id="county" required>
+                        <option value="">Select Region</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="location">Specific Location</label>
+                    <input type="text" id="location" placeholder="e.g. Milimani, Central" required>
+                </div>
+                <div class="form-group">
+                    <label for="workerType">Worker Needed</label>
+                    <select id="workerType">
+                        <option value="All">All Categories</option>
+                        <option value="Plumber">Plumber</option>
+                        <option value="Electrician">Electrician</option>
+                        <option value="House Cleaner">House Cleaner</option>
+                        <option value="Landscaper">Landscaper/Gardener</option>
+                        <option value="Mover">Mover</option>
+                        <option value="Carpenter">Carpenter / Joiner</option>
+                        <option value="Painter">Painter / Decorator</option>
+                        <option value="Appliance Repair">Appliance Repair</option>
+                    </select>
+                </div>
+                <button type="submit" class="search-btn">Find Nearby Workers</button>
+            </div>
+        </form>
+    </section>
+
+    <main>
+        <!-- Popular Categories Section -->
+        <section id="services">
+            <h2 class="section-title">Popular Services Needed</h2>
+            <div class="services-grid">
+                <div class="service-card" onclick="selectCategory('Plumber')">
+                    <div class="service-icon">🔧</div>
+                    <h3>Plumbing</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">Leaking pipes, drainage systems</p>
+                </div>
+                <div class="service-card" onclick="selectCategory('Electrician')">
+                    <div class="service-icon">⚡</div>
+                    <h3>Electrical</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">Wiring, appliance repair, fixtures</p>
+                </div>
+                <div class="service-card" onclick="selectCategory('House Cleaner')">
+                    <div class="service-icon">🧹</div>
+                    <h3>House Cleaning</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">Deep cleaning, laundry assistance</p>
+                </div>
+                <div class="service-card" onclick="selectCategory('Landscaper')">
+                    <div class="service-icon">🌳</div>
+                    <h3>Gardening</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">Lawn mowing, compound management</p>
+                </div>
+                <div class="service-card" onclick="selectCategory('Carpenter')">
+                    <div class="service-icon">🪚</div>
+                    <h3>Carpentry</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">Furniture repair, custom woodwork</p>
+                </div>
+                <div class="service-card" onclick="selectCategory('Painter')">
+                    <div class="service-icon">🎨</div>
+                    <h3>Painting</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">Wall coatings, interior & exterior paint</p>
+                </div>
+                <div class="service-card" onclick="selectCategory('Appliance Repair')">
+                    <div class="service-icon">🔌</div>
+                    <h3>Appliance Repair</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">Fridge, washing machine, stove repairs</p>
+                </div>
+                <div class="service-card" onclick="selectCategory('Mover')">
+                    <div class="service-icon">📦</div>
+                    <h3>Moving</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">Heavy lifting, packaging, transit support</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workers Search Results Showcase -->
+        <section id="workers-section">
+            <h2 class="section-title" id="results-heading">Available Local Workers</h2>
+            <div class="workers-grid" id="workersGrid">
+                <!-- Workers elements are loaded dynamically via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Profile View Modal Panel -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                <div class="worker-avatar" id="modalAvatar"></div>
+                <div>
+                    <h2 id="modalName" style="color: var(--navy-blue);">Worker Name</h2>
+                    <span class="badge" id="modalBadge">Skill Category</span>
+                </div>
+            </div>
+            <div style="margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.95rem;">
+                <p>📍 <strong>Location:</strong> <span id="modalLocation"></span></p>
+                <p>⭐ <strong>Rating:</strong> <span id="modalRating" style="color: var(--gold-hover);"></span></p>
+                <p>💰 <strong>Rate:</strong> <span id="modalRate" style="font-weight: bold; color: var(--navy-blue);"></span></p>
+                <p>💼 <strong>Experience:</strong> <span id="modalYearsExp" style="font-weight: bold; color: var(--navy-blue);"></span> Years</p>
+                <p>📞 <strong>Phone:</strong> <span id="modalPhone"></span></p>
+                <p>✉️ <strong>Email:</strong> <span id="modalEmail"></span></p>
+            </div>
+            <p><strong>Areas of Expertise:</strong></p>
+            <p id="modalAreasExp" style="color: var(--navy-blue); font-weight: 500; font-size: 0.9rem; margin-bottom: 1rem; margin-top: 0.25rem; background: rgba(212, 175, 55, 0.1); padding: 0.6rem; border-radius: 6px; border-left: 3px solid var(--gold);"></p>
+            <p><strong>About Me:</strong></p>
+            <p id="modalBio" style="color: var(--text-light); margin-top: 0.5rem; font-size: 0.95rem;"></p>
+            <a href="#" id="modalCall" class="contact-action-btn">Connect Instantly</a>
+        </div>
+    </div>
+
+    <script>
+        // Regional Context Dynamic Options Mapping
+        const regionsByCountry = {
+            Kenya: ["Nairobi", "Nakuru", "Mombasa", "Kisumu", "Kiambu"],
+            Uganda: ["Kampala", "Entebbe", "Gulu", "Mbarara", "Jinja"]
+        };
+
+        // Complete Expanded Mock Worker Dataset with Contact Info and Experience
+        const workersDataset = [{
+            id: 1,
+            name: "John Kamau",
+            skill: "Plumber",
+            country: "Kenya",
+            county: "Nakuru",
+            location: "Milimani",
+            rating: "4.9 ★",
+            rate: "Ksh 500/hr",
+            distance: "0.8 km away",
+            yearsExp: 6,
+            email: "john.kamau@jiraniskills.com",
+            areasExp: "Leaking repair, instant shower installation, structural drainage piping",
+            bio: "Certified plumber with 6+ years experience dealing with clogged systems, instant shower installations, and systemic water line layouts.",
+            phone: "tel:+254700000001",
+            photo: "https://images.unsplash.com/photo-1540569014015-19a7be504e3a?w=150&auto=format&fit=crop&q=80"
+        }, {
+            id: 2,
+            name: "Grace Omwamba",
+            skill: "House Cleaner",
+            country: "Kenya",
+            county: "Nairobi",
+            location: "Kilimani",
+            rating: "4.8 ★",
+            rate: "Ksh 400/hr",
+            distance: "1.2 km away",
+            yearsExp: 4,
+            email: "grace.omwamba@jiraniskills.com",
+            areasExp: "Post-construction cleaning, carpet washing, detailed kitchen sanitization",
+            bio: "Thorough compound and apartment deep-cleaner available for daily, scheduled chores or immediate request turnovers.",
+            phone: "tel:+254700000002",
+            photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80"
+        }, {
+            id: 3,
+            name: "David Ochieng",
+            skill: "Electrician",
+            country: "Kenya",
+            county: "Nakuru",
+            location: "Lanet",
+            rating: "4.7 ★",
+            rate: "Ksh 600/hr",
+            distance: "2.5 km away",
+            yearsExp: 7,
+            email: "david.ochieng@jiraniskills.com",
+            areasExp: "Domestic smart wiring, solar panel layout setups, generator checkups",
+            bio: "Expert domestic electrical systems diagnosis, structural wiring extensions, and precise appliance troubleshooting.",
+            phone: "tel:+254700000003",
+            photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80"
+        }, {
+            id: 4,
+            name: "Peter Mwangi",
+            skill: "Landscaper",
+            country: "Kenya",
+            county: "Kiambu",
+            location: "Thika",
+            rating: "4.9 ★",
+            rate: "Ksh 450/hr",
+            distance: "3.1 km away",
+            yearsExp: 5,
+            email: "peter.mwangi@jiraniskills.com",
+            areasExp: "Lawn designs, exotic plant maintenance, artistic hedge trimming",
+            bio: "Passionate about landscaping. Specializes in lawn maintenance, structural hedge sculpting, and compound aesthetic creation.",
+            phone: "tel:+254700000004",
+            photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&auto=format&fit=crop&q=80"
+        }, {
+            id: 5,
+            name: "Mercy Akot",
+            skill: "House Cleaner",
+            country: "Uganda",
+            county: "Kampala",
+            location: "Kololo",
+            rating: "4.9 ★",
+            rate: "UGX 15,000/hr",
+            distance: "0.5 km away",
+            yearsExp: 3,
+            email: "mercy.akot@jiraniskills.com",
+            areasExp: "Office sanitization, window polishing, premium residential upkeep",
+            bio: "Punctual, organized structural maintenance helper prioritizing sanitation guidelines and detail-oriented household operations.",
+            phone: "tel:+256700000005",
+            photo: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=150&auto=format&fit=crop&q=80"
+        }, {
+            id: 6,
+            name: "Samson Balidawa",
+            skill: "Mover",
+            country: "Uganda",
+            county: "Kampala",
+            location: "Bugolobi",
+            rating: "4.6 ★",
+            rate: "UGX 25,000/hr",
+            distance: "1.9 km away",
+            yearsExp: 6,
+            email: "samson.balidawa@jiraniskills.com",
+            areasExp: "Heavy furniture transit, commercial moving, fragile item packaging",
+            bio: "Dependable helper equipped for careful loading, heavy transit management, and orderly office or domestic layout moving.",
+            phone: "tel:+256700000006",
+            photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80"
+        }, {
+            id: 7,
+            name: "Alice Wanjiku",
+            skill: "Painter",
+            country: "Kenya",
+            county: "Nairobi",
+            location: "Westlands",
+            rating: "4.8 ★",
+            rate: "Ksh 550/hr",
+            distance: "1.4 km away",
+            yearsExp: 5,
+            email: "alice.wanjiku@jiraniskills.com",
+            areasExp: "Interior feature walls, textured patterns, premium exterior proofing",
+            bio: "Professional interior and exterior painter. Experienced in wall prep, texture designs, and premium finish installations.",
+            phone: "tel:+254700000007",
+            photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80"
+        }, {
+            id: 8,
+            name: "Joseph Onyango",
+            skill: "Carpenter",
+            country: "Kenya",
+            county: "Kisumu",
+            location: "Milimani",
+            rating: "4.9 ★",
+            rate: "Ksh 650/hr",
+            distance: "2.1 km away",
+            yearsExp: 8,
+            email: "joseph.onyango@jiraniskills.com",
+            areasExp: "Hardwood joinery, cabinet custom builds, roofing frame installations",
+            bio: "Specialist in hardwood furniture repair, roofing, framing, and custom cabinet setups. Efficient and dependable services.",
+            phone: "tel:+254700000008",
+            photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80"
+        }, {
+            id: 9,
+            name: "Michael Njoroge",
+            skill: "Appliance Repair",
+            country: "Kenya",
+            county: "Kiambu",
+            location: "Ruiru",
+            rating: "4.7 ★",
+            rate: "Ksh 500/hr",
+            distance: "3.5 km away",
+            yearsExp: 4,
+            email: "michael.njoroge@jiraniskills.com",
+            areasExp: "Smart fridge repair, automated wash system fixes, microwave electronics",
+            bio: "Quick diagnosis and repair for refrigerators, washing machines, microwaves, and various home electronics.",
+            phone: "tel:+254700000009",
+            photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80"
+        }, {
+            id: 10,
+            name: "Amina Cherotich",
+            skill: "House Cleaner",
+            country: "Kenya",
+            county: "Nakuru",
+            location: "Naka",
+            rating: "4.9 ★",
+            rate: "Ksh 350/hr",
+            distance: "1.1 km away",
+            yearsExp: 5,
+            email: "amina.cherotich@jiraniskills.com",
+            areasExp: "Delicate garment laundering, kitchen detail washing, post-party cleanup",
+            bio: "Exceptional laundry and home deep-cleaning assistant. Friendly, details-focused, and highly recommended locally.",
+            phone: "tel:+254700000010",
+            photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"
+        }, {
+            id: 11,
+            name: "Stephen Okello",
+            skill: "Plumber",
+            country: "Uganda",
+            county: "Kampala",
+            location: "Kabalagala",
+            rating: "4.8 ★",
+            rate: "UGX 18,000/hr",
+            distance: "1.7 km away",
+            yearsExp: 5,
+            email: "stephen.okello@jiraniskills.com",
+            areasExp: "Sewer line cleaning, pressure pump installation, instant water heater diagnostics",
+            bio: "Skilled plumber focusing on leak repairs, pipe fittings, and instant hot water shower diagnostic checkups.",
+            phone: "tel:+256700000011",
+            photo: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80"
+        }, {
+            id: 12,
+            name: "Flavia Namubiru",
+            skill: "Landscaper",
+            country: "Uganda",
+            county: "Entebbe",
+            location: "Kitoro",
+            rating: "4.9 ★",
+            rate: "UGX 22,000/hr",
+            distance: "2.8 km away",
+            yearsExp: 6,
+            email: "flavia.namubiru@jiraniskills.com",
+            areasExp: "Soil rejuvenation, custom flower installations, drip irrigation systems",
+            bio: "Gardening expert providing hedge trimming, custom lawn designs, soil conditioning, and flowers cultivation support.",
+            phone: "tel:+256700000012",
+            photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80"
+        }, {
+            id: 13,
+            name: "Andrew Ssewankambo",
+            skill: "Carpenter",
+            country: "Uganda",
+            county: "Jinja",
+            location: "Walukuba",
+            rating: "4.7 ★",
+            rate: "UGX 20,000/hr",
+            distance: "3.2 km away",
+            yearsExp: 7,
+            email: "andrew.ssewankambo@jiraniskills.com",
+            areasExp: "Acoustic wood ceiling frames, door lock installation, customized patio benches",
+            bio: "Skilled woodwork joiner dealing in wooden doors, table crafts, repairs of chairs, and structural roofing works.",
+            phone: "tel:+256700000013",
+            photo: "https://images.unsplash.com/photo-1489980508314-941910ded1f4?w=150&auto=format&fit=crop&q=80"
+        }, {
+            id: 14,
+            name: "Sarah Nafula",
+            skill: "Painter",
+            country: "Uganda",
+            county: "Kampala",
+            location: "Ntinda",
+            rating: "4.8 ★",
+            rate: "UGX 17,000/hr",
+            distance: "2.3 km away",
+            yearsExp: 4,
+            email: "sarah.nafula@jiraniskills.com",
+            areasExp: "Waterproofing primer application, ceiling paint touchups, eco-friendly paint coatings",
+            bio: "Reliable commercial and domestic color coatings consultant. Specializes in dustless sanding and precision borders.",
+            phone: "tel:+256700000014",
+            photo: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=150&auto=format&fit=crop&q=80"
+        }];
+
+        // On Country selection, dynamically update County select options
+        function handleCountryChange() {
+            const countrySelect = document.getElementById("country");
+            const countySelect = document.getElementById("county");
+            const selectedCountry = countrySelect.value;
+
+            countySelect.innerHTML = '<option value="">Select Region</option>';
+
+            if (selectedCountry && regionsByCountry[selectedCountry]) {
+                regionsByCountry[selectedCountry].forEach(county => {
+                    const option = document.createElement("option");
+                    option.value = county;
+                    option.textContent = county;
+                    countySelect.appendChild(option);
+                });
+            }
+        }
+
+        //        // Render dynamic lists to interface
+        function renderWorkers(workers) {
+            const grid = document.getElementById("workersGrid");
+            grid.innerHTML = "";
+
+            if (workers.length === 0) {
+                grid.innerHTML = `<div class="no-results"><h3>No active workers found matching the exact criteria. Try adjusting your parameters.</h3></div>`;
+                return;
+            }
+
+            workers.forEach(worker => {
+                const card = document.createElement("div");
+                card.className = "worker-card";
+                card.innerHTML = `
+                    <div class="worker-header">
+                        <div class="worker-avatar">
+                            <img src="${worker.photo}" alt="${worker.name}" onerror="this.style.display='none'; this.parentElement.textContent='${worker.name.split(' ').map(n => n[0]).join('')}'">
+                        </div>
+                        <div class="worker-info">
+                            <h3>${worker.name}</h3>
+                            <div style="display: flex; gap: 0.35rem; margin-top: 0.25rem; flex-wrap: wrap;">
+                                <span class="badge">${worker.skill}</span>
+                                <span class="badge" style="background: rgba(212,175,55,0.15); color: #b8932c;">💼 ${worker.yearsExp} Yrs Exp</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="worker-body">
+                        <div class="worker-meta">
+                            <span class="rating">${worker.rating}</span>
+                            <span><strong>${worker.distance}</strong></span>
+                        </div>
+                        <div class="worker-meta" style="margin-bottom:0.5rem;">
+                            <span>📍 ${worker.location}, ${worker.county}</span>
+                            <strong>${worker.rate}</strong>
+                        </div>
+                        <p class="bio">${worker.bio}</p>
+                    </div>
+                    <div class="worker-footer">
+                        <button class="view-btn" onclick="openProfile(${worker.id})">View Profile</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Dynamic Filtering based on Form submission
+        function filterWorkers(event) {
+            event.preventDefault();
+            const country = document.getElementById("country").value;
+            const county = document.getElementById("county").value;
+            const locationInput = document.getElementById("location").value.toLowerCase().trim();
+            const workerType = document.getElementById("workerType").value;
+
+            const filtered = workersDataset.filter(worker => {
+                const matchesCountry = worker.country === country;
+                const matchesCounty = worker.county === county;
+                const matchesLocation = worker.location.toLowerCase().includes(locationInput) || locationInput.includes(worker.location.toLowerCase());
+                const matchesType = workerType === "All" || worker.skill === workerType;
+
+                return matchesCountry && matchesCounty && (matchesLocation || matchesType);
+            });
+
+            document.getElementById("results-heading").textContent = `Workers Near ${document.getElementById("location").value}`;
+            renderWorkers(filtered);
+            document.getElementById("workers-section").scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Filter via category cards trigger
+        function selectCategory(category) {
+            document.getElementById("workerType").value = category;
+            const activeCategoryFilter = workersDataset.filter(w => w.skill === category);
+            document.getElementById("results-heading").textContent = `${category}s Available`;
+            renderWorkers(activeCategoryFilter);
+            document.getElementById("workers-section").scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Modal Action Logic handlers
+        function openProfile(id) {
+            const worker = workersDataset.find(w => w.id === id);
+            if (!worker) return;
+
+            const modalAvatar = document.getElementById("modalAvatar");
+            modalAvatar.innerHTML = `<img src="${worker.photo}" alt="${worker.name}" onerror="this.style.display='none'; this.parentElement.textContent='${worker.name.split(' ').map(n => n[0]).join('')}'">`;
+
+            document.getElementById("modalName").textContent = worker.name;
+            document.getElementById("modalBadge").textContent = worker.skill;
+            document.getElementById("modalLocation").textContent = `${worker.location}, ${worker.county}, ${worker.country}`;
+            document.getElementById("modalRating").textContent = worker.rating;
+            document.getElementById("modalRate").textContent = worker.rate;
+            document.getElementById("modalYearsExp").textContent = worker.yearsExp;
+
+            // Clean phone link text display
+            const rawPhone = worker.phone.replace("tel:", "");
+            document.getElementById("modalPhone").innerHTML = `<a href="${worker.phone}" style="color: var(--gold-hover); text-decoration: none; font-weight: bold;">${rawPhone}</a>`;
+            document.getElementById("modalEmail").innerHTML = `<a href="mailto:${worker.email}" style="color: var(--gold-hover); text-decoration: none;">${worker.email}</a>`;
+
+            document.getElementById("modalAreasExp").textContent = worker.areasExp;
+            document.getElementById("modalBio").textContent = worker.bio;
+
+            const callBtn = document.getElementById("modalCall");
+            callBtn.href = worker.phone;
+            callBtn.textContent = `Call / Hire ${worker.name.split(' ')[0]}`;
+
+            document.getElementById("profileModal").style.display = "flex";
+        }
+
+        document.getElementById("searchForm").addEventListener("submit", filterWorkers);
+
+        function closeModal() {
+            document.getElementById("profileModal").style.display = "none";
+        }
+
+        // Close modal if overlay is clicked background-wise
+        window.onclick = function(event) {
+            const modal = document.getElementById("profileModal");
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Initial setup load
+        window.onload = function() {
+            renderWorkers(workersDataset);
+        };
+    </script>
+</body>
+
+</html>
